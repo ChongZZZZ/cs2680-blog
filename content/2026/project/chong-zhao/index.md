@@ -106,8 +106,8 @@ what each part adds.
 ### Results
 
 <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
-<div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Sole planning</p><img src="sole.webp" alt="Sole planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
-<div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Two-stage planning</p><img src="twostage.webp" alt="Two-stage planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
+<div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Sole planning</p><img src="sole.svg" alt="Sole planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
+<div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Two-stage planning</p><img src="twostage.svg" alt="Two-stage planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
 </div>
 
 *Figure 3. Pass rate against billed dollars a query (log scale), with 90% Wilson intervals. Grey area: within 5 points of the reference model at no more than 0.25 of its cost (GPT-5.6 Sol on the left, GPT-6.1 Sol on the right).*
