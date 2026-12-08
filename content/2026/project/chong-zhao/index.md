@@ -73,25 +73,11 @@ A plan passes only if every check holds. The final pass rate is my main metric.
 I built the planner as a ladder of four layers. Each layer adds one part to the layer below, so I can measure
 what each part adds.
 
-#### Layer 1: Qwen
+<div style="text-align:center"><img src="layers-sole.webp" alt="Sole planning, layers 1 to 4. Layer 1: Qwen writes the plan in one call with TravelPlanner's prompt. Layer 2: the same call with the GEPA-tuned prompt. Layer 3: code runs the evaluator's checks and sends failures back for Qwen to fix, until all pass or there is no progress, then submits the best version. Layer 4: a Qwen agent picks the Plan, Check or Submit tool at each step and decides when to stop." style="width:100%"></div>
 
-- *Sole planning:* Qwen writes the plan in one call from the request and the given data, with TravelPlanner's prompt.
-- *Two-stage:* TravelPlanner's ReAct search agent, run on Qwen, collects the data first, and then writes the plan.
+<div style="text-align:center"><img src="layers-two.webp" alt="Two-stage planning, layers 1 to 4. Layers 1 and 2: TravelPlanner's ReAct search agent on Qwen collects the data, then Qwen plans with TravelPlanner's prompt or the tuned prompt. Layers 3 and 4: a scripted search parses the request and calls the database tools, then the same check loop or agent as in sole planning writes the plan." style="width:100%"></div>
 
-#### Layer 2: + tuned prompt
-
-- *Sole planning:* GEPA [2] rewrote Qwen's planning instructions, using Qwen's failures on the 45 training queries.
-- *Two-stage:* the same tuned instructions, on the same ReAct search as layer 1. 
-
-#### Layer 3: + fixed check loop (code decides)
-
-- *Sole planning:* Qwen writes a plan, and code runs the evaluator's checks on it. If any check fails, code sends the failures back and Qwen fixes the plan. The loop stops when every check passes or when repairs stop making progress, and it submits the best version.
-- *Two-stage:* the same loop, but the ReAct search is replaced by a scripted search. Code calls the database tools for the parsed request. 
-
-#### Layer 4: + agent (Qwen decides)
-
-- *Sole planning:* Qwen gets three tools: Plan, Check and Submit. At each step it picks the next tool itself, so it checks only when it decides to, and it decides when to stop.
-- *Two-stage:* The same agent on the scripted search's data.
+*Figure 3. Each layer in detail. Top: sole planning. Bottom: two-stage. The tuned prompt comes from GEPA [2].*
 
 ### How I evaluate
 
@@ -110,7 +96,7 @@ what each part adds.
 <div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Two-stage planning</p><img src="twostage.svg" alt="Two-stage planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
 </div>
 
-*Figure 3. Pass rate against billed dollars a query (log scale), with 90% Wilson intervals. Grey area: within 5 points of the reference model at no more than 0.25 of its cost (GPT-5.6 Sol on the left, GPT-6.1 Sol on the right).*
+*Figure 4. Pass rate against billed dollars a query (log scale), with 90% Wilson intervals. Grey area: within 5 points of the reference model at no more than 0.25 of its cost (GPT-5.6 Sol on the left, GPT-6.1 Sol on the right).*
 
 **Sole planning: checking does most of the work.** The tuned prompt adds 16.7 points and the check loop 18.9 more. My agent passes 180 of 180 against GPT-5.6 Sol's 179, so the quality part of the claim holds. The cost part does not hold: the agent costs 0.258 of Sol's cost, just over the 0.25 bar. 
 
@@ -121,7 +107,7 @@ the tuned prompt does not help. The scripted search plus the check loop (layer 3
 
 ![Dot chart of time per query on a log scale. On the same 9 queries, GPT-5.6 Sol takes about 14 seconds, my agent about 4 minutes and ChatGPT about 1 minute of my time. On 3 other queries, planning by hand takes 3 to 11 minutes.](people.svg)
 
-*Figure 4. How long each query took, in sole planning (log scale). Each dot is one query and the bar is the median.*
+*Figure 5. How long each query took, in sole planning (log scale). Each dot is one query and the bar is the median.*
 
 #### Other observations
 
@@ -134,7 +120,7 @@ the tuned prompt does not help. The scripted search plus the check loop (layer 3
 
 <div style="text-align:center"><img src="agentloop.webp" alt="Flow of the open-world agent: read and parse the request, search into a fact store, an agent loop where Qwen picks Plan, Check, Search more or Submit, then arrange the days into an itinerary page." style="width:60%;max-width:380px;min-width:260px"></div>
 
-*Figure 5. The open-world agent.*
+*Figure 6. The open-world agent.*
 
 Part 2 keeps the structure of Part 1, but replaces TravelPlanner's fixed database with facts looked up live.
 
@@ -158,7 +144,7 @@ Part 2 keeps the structure of Part 1, but replaces TravelPlanner's fixed databas
 <div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">What the reply states</p><img src="p2trace.webp" alt="Share of places with opening hours stated and with links given, for ChatGPT and Mindtrip, one dot per request." style="max-width:100%"></div>
 </div>
 
-*Figure 6. Left: minutes per request (log scale). ChatGPT and Mindtrip were run by hand, and my agent was timed with the facts stored. Live lookups are the time to add a new city. Right: the share of places whose hours or link each reply states.*
+*Figure 7. Left: minutes per request (log scale). ChatGPT and Mindtrip were run by hand, and my agent was timed with the facts stored. Live lookups are the time to add a new city. Right: the share of places whose hours or link each reply states.*
 
 **Time per request.** I ran ChatGPT and Mindtrip by hand on 4 requests, and each took an average of 4.0 minutes of my time. With the city's facts already stored, my agent averaged
 3.0 minutes of model time on the 4 requests of Nov 28 (median 1.6). When the facts had to be looked up
