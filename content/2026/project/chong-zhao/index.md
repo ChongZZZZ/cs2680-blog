@@ -5,7 +5,7 @@ authors: ["Chong Zhao"]
 summary: "I created a travel agent on an open-weight model, Qwen3.6-35B-A3B, that matches or beats a frontier model at a fraction of the cost on the TravelPlanner benchmark. Then I applied the same structure to the open world, with a fact store of live lookups, each with its source."
 tags: ["agent-design", "evaluation", "tool-use"]
 toc: true
-draft: true
+draft: false
 ---
 
 ## Introduction
