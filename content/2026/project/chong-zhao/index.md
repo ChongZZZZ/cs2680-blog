@@ -29,7 +29,7 @@ There are two gaps between today's tools and the planner I wanted.
 
 **The cost gap.** Frontier models plan best, but they are expensive, and checking their plans makes them more so.
 
-- *A frontier model with a check loop.* Valmeekam et al. [3] tested OpenAI's o1-preview. On its own, it passed 10% of the 180 validation queries of TravelPlanner [1]. When code checked each plan and sent the failures back for repair, it passed 65%, but the cost rose from $68 to $432.
+- *A frontier model with a check loop.* Valmeekam et al. [3] tested OpenAI's o1-preview. On its own, it passed 10% of the 180 validation queries of TravelPlanner [1]. When code checked each plan and sent the failures back for repair, it passed 65%, but the cost rose from $68 to <span>$</span>432.
 - *A large search.* Mind Evolution reaches 95.6% but it makes 174 model calls for each query [4].
 
 **The verifiability gap.** Without a check, a plan is rarely fully correct.
@@ -199,7 +199,7 @@ The code and the demo are both in my repository in the class GitHub.
   critic agent review it, then implement it.
 - **By hand.** Every decision on the claim, the scope and the money, the by-hand baseline, and the Part 2 requests.
 - **Where it helped.** Critic agents reviewed each plan and caught errors before money was spent.
-- **Where it misled me, and how I caught it.** It sometimes wrote numbers from memory instead of from the records. For example, GPT-5.6 Sol's two-stage cost as about $1.6 a query when the record says $1.18. Codex once changed tests to fit its own code, and a code review caught it before the change was merged.
+- **Where it misled me, and how I caught it.** It sometimes wrote numbers from memory instead of from the records. For example, GPT-5.6 Sol's two-stage cost as about $1.6 a query when the record says <span>$</span>1.18. Codex once changed tests to fit its own code, and a code review caught it before the change was merged.
 - **Cost.** API calls cost $308.88.
   
 ## References
