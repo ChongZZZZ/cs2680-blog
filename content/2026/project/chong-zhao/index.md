@@ -71,7 +71,7 @@ A plan passes only if every check holds. The final pass rate is my main metric.
 *Figure 2. The four layers.*
 
 I built the planner as a ladder of four layers. Each layer adds one part to the layer below, so I can measure
-what each part adds.
+what each part adds. Following are the specific implementations for the two modes in TravelPlanner.
 
 <div style="text-align:center"><img src="layers-sole.webp" alt="Sole planning, layers 1 to 4. Layer 1: Qwen writes the plan in one call with TravelPlanner's prompt. Layer 2: the same call with the GEPA-tuned prompt. Layer 3: code runs the evaluator's checks and sends failures back for Qwen to fix, until all pass or there is no progress, then submits the best version. Layer 4: a Qwen agent picks the Plan, Check or Submit tool at each step and decides when to stop." style="width:100%"></div>
 
