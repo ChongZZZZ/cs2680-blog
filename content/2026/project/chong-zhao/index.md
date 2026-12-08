@@ -5,6 +5,8 @@ authors: ["Chong Zhao"]
 summary: "I created a travel agent on an open-weight model, Qwen3.6-35B-A3B, that matches or beats a frontier model at a fraction of the cost on the TravelPlanner benchmark. Then I applied the same structure to the open world, with a fact store of live lookups, each with its source."
 tags: ["agent-design", "evaluation", "tool-use"]
 toc: true
+cover: "tripday.webp"
+coverAlt: "Day 1 of a Boston trip on my agent's itinerary page: a map with numbered stops, then a timeline with actions and links."
 draft: false
 ---
 
@@ -40,7 +42,7 @@ There are two gaps between today's tools and the planner I wanted.
 
 To close these gaps, my contributions are:
 
-- **Closed world: closes both gaps.** On TravelPlanner, when the agent must search first, it passes 98.4% against GPT-5.6 Sol's 50.8% at 2.4% of the cost. When all facts are given, it ties Sol at 25.8% of the cost.
+- **Closed world: closes both gaps.** On TravelPlanner, when the agent must search first, it passes 98.4% against GPT-5.6 Sol's 50.8% at 2.4% of the cost, on the 63 queries GPT-5.6 Sol ran. When all facts are given, it ties Sol at 25.8% of the cost.
 - **Open world: improves verifiability.** Code checks each plan against the request, and every fact carries its source or is marked as an estimate. Six cities are stored. For them, a plan takes about 1.6 minutes of model time.
 - **Serving.** On my own GPU with the Assignment 4 engine, a request took about half the time, though it cost more
   per trip with one user. The closed-world results replicated on the course GPU.
@@ -96,12 +98,12 @@ what each part adds. Following are the specific implementations for the two mode
 <div style="flex:1 1 300px;min-width:0"><p style="text-align:center;font-weight:700;margin:0 0 6px">Two-stage planning</p><img src="twostage.svg" alt="Two-stage planning: pass rate against billed cost a query for each layer, GPT-5.6 Sol and GPT-6.1 Sol." style="max-width:100%"></div>
 </div>
 
-*Figure 4. Pass rate against billed dollars a query (log scale), with 90% Wilson intervals. Grey area: within 5 points of the reference model at no more than 0.25 of its cost (GPT-5.6 Sol on the left, GPT-6.1 Sol on the right).*
+*Figure 4. Pass rate against billed dollars a query (log scale), with 90% Wilson intervals. Grey area: within 5 points of the reference model at no more than 0.25 of its cost (GPT-5.6 Sol on the left, GPT-6.1 Sol on the right). In two-stage, the layers and GPT-5.6 Sol are on the 63 queries GPT-5.6 Sol ran, and GPT-6.1 Sol is on all 180.*
 
-**Sole planning: checking does most of the work.** The tuned prompt adds 16.7 points and the check loop 18.9 more. My agent passes 180 of 180 against GPT-5.6 Sol's 179, so the quality part of the claim holds. The cost part does not hold: the agent costs 0.258 of Sol's cost, just over the 0.25 bar. 
+**Sole planning: checking does most of the work.** The tuned prompt adds 16.7 points and the check loop 18.9 more. My agent passes 180 of 180 against GPT-5.6 Sol's 179, so the quality part of the claim holds. The cost part does not hold: the agent costs 0.258 of Sol's cost, just over the 0.25 bar. The check loop alone (layer 3) already meets both bars: 97.8% at 0.176 of Sol's cost, and 99.4% at 0.20 with the untuned prompt. So once the loop is in place, the tuned prompt adds little (179 against 176 passes, not tested for significance).
 
 **Two-stage planning: searching is the hard part.** With TravelPlanner's search agent, Qwen passes only 21 of 180, and
-the tuned prompt does not help. The scripted search plus the check loop (layer 3) lifts it by 87.2 points. My agent has a higher pass rate than GPT-5.6 Sol, at 0.024 of GPT-5.6 Sol's cost, so the claim holds. My agent also beats GPT-6.1 Sol, at 0.147 of its cost.
+the tuned prompt does not help. The scripted search plus the check loop (layer 3) lifts it by 87.2 points on all 180. My agent has a higher pass rate than GPT-5.6 Sol (98.4% against 50.8%, on the 63 queries GPT-5.6 Sol ran), at 0.024 of GPT-5.6 Sol's cost, so the claim holds. My agent also beats GPT-6.1 Sol (96.1% against 57.8%, on all 180), at 0.147 of its cost.
 
 **Against people.** I also compared the agent with the ways a person would plan today. On 9 sole-planning queries, GPT-5.6 Sol and my agent both got all 9 right. Sol was faster, but it cost about three times as much. ChatGPT in the app took about a minute of my time per query, and its replies passed all 9. Planning 3 other queries myself, I got all 3 right, but each one took me 2.7 to 10.9 minutes.
 
@@ -151,7 +153,7 @@ Part 2 keeps the structure of Part 1, but replaces TravelPlanner's fixed databas
 live, the web searches alone took 1.5 to 50 minutes per request. So with a well-kept fact store, my agent is about as fast as the apps.
 
 **Verifiability.** ChatGPT stated opening hours for 68% to 100% of its places and Mindtrip for 0% to 71%,
-and neither checked the plan against the budget. My agent's plan passes TravelPlanner's checks on the stored facts, and each fact carries its source or is marked as an estimate.
+and neither checked the plan against the budget. My agent's plan passes TravelPlanner's checks on the stored facts, and each fact carries its source or is marked as an estimate. But the check does not cover opening hours yet: 13 of 16 plans put a meal outside the stated hours, and on the day in Figure 1, 4 of 5 costs are estimates.
 
 ## Where it did worse
 
