@@ -192,7 +192,7 @@ For future work, I want to handle regions as well as single cities, and to make 
 
 ## Code and demo
 
-The code and the demo are both in my repository in the class GitHub.
+The code and the demo are in a private repository shared with the course staff.
 
 ## How I used AI
 
