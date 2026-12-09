@@ -164,7 +164,7 @@ and neither checked the plan against the budget. My agent's plan passes TravelPl
 - **New cities are slow.** Looking up a city's facts the first time took up to 50 minutes. To fix this, I can build
   the fact stores of popular cities ahead of time, and run a new city's lookups in parallel. With this design, the
   traveller gets a faster response on the first lookup.
-- **Meals outside opening hours.** In 13 of 16 plans, my agent put at least one meal outside the restaurant's stated
+- **Meals outside opening hours.** In some plans, my agent put at least one meal outside the restaurant's stated
   hours. To improve this, I can add a check that each meal falls inside the restaurant's stated hours.
 
 ## Limitations, failures and threats
