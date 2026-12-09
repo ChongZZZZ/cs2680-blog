@@ -153,7 +153,7 @@ Part 2 keeps the structure of Part 1, but replaces TravelPlanner's fixed databas
 live, the web searches alone took 1.5 to 50 minutes per request. So with a well-kept fact store, my agent is about as fast as the apps.
 
 **Verifiability.** ChatGPT stated opening hours for 68% to 100% of its places and Mindtrip for 0% to 71%,
-and neither checked the plan against the budget. My agent's plan passes TravelPlanner's checks on the stored facts, and each fact carries its source or is marked as an estimate. But the check does not cover opening hours yet: 13 of 16 plans put a meal outside the stated hours, and on the day in Figure 1, 4 of 5 costs are estimates.
+and neither checked the plan against the budget. My agent's plan passes TravelPlanner's checks on the stored facts, and each fact carries its source or is marked as an estimate. But the check does not cover opening hours yet. We have plans put a meal outside the stated hours, and on the day in Figure 1, 4 of 5 costs are estimates.
 
 ## Where it did worse
 
